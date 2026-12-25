@@ -1,4 +1,8 @@
 # Virtual Environment
+.venv/
+.env
+.env.*
+!.env.example
 Physics1/
 venv/
 
@@ -6,6 +10,10 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
 
 # VSCode
 .vscode/
@@ -26,6 +34,7 @@ output/
 data/
 *.csv
 *.txt
+!/requirements.txt
 rheed_recordings/
 camera_recordings/
 *mp4

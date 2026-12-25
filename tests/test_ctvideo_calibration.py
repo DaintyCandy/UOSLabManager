@@ -4,6 +4,10 @@ from unittest.mock import MagicMock, patch
 
 import serial
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m.driver import (
     CTVideo3M,
     CalibrationProtocolError,

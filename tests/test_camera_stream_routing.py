@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import QApplication, QLabel
 from unittest.mock import MagicMock, patch
 
 from gui.panel_camera import CameraPanel, CameraWorkspace
-from plugins.devices.ctvideo_3m.video import CTVideoView
+from tests.plugin_support import require_plugin
 
 
 class FakeCameraWorker(QObject):
@@ -124,6 +124,9 @@ class CameraStreamRoutingTests(unittest.TestCase):
         workspace.detach_external_stream(secondary_worker, 1)
 
     def test_ctvideo_registers_its_existing_worker_with_camera_workspace(self):
+        require_plugin("devices/ctvideo_3m")
+        from plugins.devices.ctvideo_3m.video import CTVideoView
+
         worker = FakeCTVideoWorker()
         workspace = MagicMock()
         CTVideoView._sessions.clear()

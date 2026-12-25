@@ -3,6 +3,10 @@ import os
 import unittest
 from unittest.mock import MagicMock, patch
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m import connection
 from plugins.devices.ctvideo_3m import d2xx_transport
 from plugins.devices.ctvideo_3m.d2xx_transport import (

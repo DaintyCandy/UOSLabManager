@@ -1,6 +1,10 @@
 import unittest
 from unittest import mock
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m.compactconnect_camera import (
     EEPROM_VIDEO_7,
     CompactConnectAntiFlickerSnapshot,

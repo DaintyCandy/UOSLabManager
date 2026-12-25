@@ -23,15 +23,18 @@ from gui.layout_mode import (
 from gui.main_window import MainWindow
 from gui.panel_camera import CameraWorkspace
 from gui.plugin_studio.codex_panel import CodexPanel
-from plugins.devices.ctvideo_3m.plugin import plugin as ctvideo
 from plugins.devices.gpd3303s.plugin import plugin as gpd
-from plugins.devices.keithley2400.plugin import plugin as keithley
 from plugins.devices.lakeshore331.plugin import plugin as lakeshore
-from plugins.devices.zup36_12.plugin import plugin as zup
-from plugins.devices.zup36_6.plugin import plugin as standard
-from plugins.experiments.MBE1.plugin import plugin as mbe
-from plugins.experiments.heating_control.plugin import plugin as heating
 from plugins.experiments.line_profile.plugin import plugin as line_profile
+from tests.plugin_support import optional_plugins
+
+
+DEVICES = [gpd, lakeshore] + optional_plugins(
+    "devices/ctvideo_3m", "devices/keithley2400", "devices/zup36_12",
+)
+EXPERIMENTS = [line_profile] + optional_plugins(
+    "experiments/MBE1", "experiments/heating_control",
+)
 
 
 class LayoutModeTests(unittest.TestCase):
@@ -392,8 +395,8 @@ class LayoutModeTests(unittest.TestCase):
         context = ExperimentContext(manager, cameras, lambda *_args, **_kwargs: None)
         try:
             for plugin, service, factory in [
-                (p, manager, "settings_factory") for p in (ctvideo, gpd, keithley, lakeshore, zup)
-            ] + [(p, context, "panel_factory") for p in (mbe, heating, line_profile)]:
+                (p, manager, "settings_factory") for p in DEVICES
+            ] + [(p, context, "panel_factory") for p in EXPERIMENTS]:
                 with self.subTest(plugin=plugin.display_name):
                     panel = getattr(plugin, factory)(service, None)
                     area = QScrollArea()
@@ -450,10 +453,10 @@ class LayoutModeTests(unittest.TestCase):
         context = ExperimentContext(manager, cameras, lambda *_args, **_kwargs: None)
         plugins = [
             (plugin, manager, "settings_factory")
-            for plugin in (ctvideo, gpd, keithley, lakeshore, zup, standard)
+            for plugin in DEVICES + optional_plugins("devices/zup36_6")
         ] + [
             (plugin, context, "panel_factory")
-            for plugin in (mbe, heating, line_profile)
+            for plugin in EXPERIMENTS
         ]
         with patch.object(manager, "add_device") as add, patch.object(manager, "remove_device") as remove:
             for plugin, service, factory in plugins:

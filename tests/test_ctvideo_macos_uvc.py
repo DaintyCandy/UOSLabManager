@@ -2,6 +2,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m.macos_uvc import MacOSUVCController
 
 

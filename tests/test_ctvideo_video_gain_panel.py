@@ -7,6 +7,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtWidgets import QLabel
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m.panel import CTVideo3MPanel
 from plugins.devices.ctvideo_3m.video_display import (
     CompactConnectVideoDisplaySettings,

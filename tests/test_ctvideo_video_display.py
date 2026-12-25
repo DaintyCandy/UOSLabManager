@@ -4,6 +4,10 @@ from dataclasses import FrozenInstanceError
 import cv2
 import numpy as np
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/ctvideo_3m")
+
 from plugins.devices.ctvideo_3m.video_display import (
     CompactConnectVideoDisplaySettings,
     _target_circle_diameter,

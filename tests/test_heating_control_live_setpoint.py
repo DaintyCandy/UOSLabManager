@@ -6,6 +6,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PyQt6.QtWidgets import QApplication, QLabel, QScrollArea
 
+from tests.plugin_support import require_plugin
+
+require_plugin("experiments/heating_control")
+
 from plugins.experiments.heating_control.panel import (
     HeatingControlPanel, HeatingPIDWorker,
 )

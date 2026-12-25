@@ -1,0 +1,10 @@
+PyQt6==6.9.1
+PyQt6-Qt6==6.9.1
+pyqtgraph
+pyqtdarktheme==0.1.7
+pyserial
+PyVISA
+opencv-python
+numpy
+openai-codex
+srsinst.rga>=0.3.9,<0.4

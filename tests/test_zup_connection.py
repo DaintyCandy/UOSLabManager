@@ -1,6 +1,10 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
+from tests.plugin_support import require_plugin
+
+require_plugin("devices/zup36_12")
+
 from plugins.devices.zup36_12.driver import ZUP36_12
 
 

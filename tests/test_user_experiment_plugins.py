@@ -187,10 +187,16 @@ class TestUserExperimentPlugins(unittest.TestCase):
     def test_repository_user_experiments_are_discovered(self):
         plugins = load_experiment_plugins()
 
-        self.assertIn("heating_control", plugins)
         self.assertIn("line_profile", plugins)
         self.assertNotIn("temperature_sweep", plugins)
         self.assertNotIn("iv_sweep", plugins)
+
+    def test_local_heating_control_commands(self):
+        from tests.plugin_support import require_plugin
+
+        require_plugin("experiments/heating_control")
+        plugins = load_experiment_plugins()
+        self.assertIn("heating_control", plugins)
         self.assertIsNotNone(plugins["heating_control"].panel_factory)
         commands = {
             command.key: command

@@ -24,22 +24,24 @@ UOSLabManager는 실험 장비마다 흩어진 제어 프로그램과 기록 방
 
 ### 요구 사항
 
-- Python과 `pip`
+- Windows 개발 기준 Python 3.12 64비트와 `pip`
 - 장비 연결에 필요한 OS driver
 - VISA 장비 사용 시 NI-VISA 등 호환 VISA backend
 - 실제 장비 연결 전 각 장비의 통신 설정과 안전 한계 확인
 
-Windows PowerShell 기준:
+Windows PowerShell에서 Python 3.12로 새 환경을 만듭니다. 가상환경을 활성화하지 않아도 아래 명령은 프로젝트의 Python을 사용합니다.
 
 ```powershell
 git clone https://github.com/DaintyCandy/UOSLabManager.git
 cd UOSLabManager
+python --version
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python main.py
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-win.lock -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe main.py
 ```
+
+기본 Python 버전이 다르면 `python -m venv .venv`에서 `python`을 3.12 실행 파일 경로로 바꾸세요. Windows 외 환경에서는 `requirements.txt`를 사용합니다. [개발 가이드](CONTRIBUTING.md)에서 Git 작업 순서, 장비 없이 테스트하는 방법, 패키지 버전 갱신 방법을 확인할 수 있습니다.
 
 실행하면 repository 또는 실행 파일 위치에 `data/`와 `camera_recordings/`가 생성됩니다. 배포 빌드의 편집 가능한 플러그인은 `UOSLabManager.exe` 옆의 `plugins` 폴더에 있습니다. 다른 플러그인 경로를 사용하려면 `UOSLAB_PLUGIN_DIR` 환경 변수를 설정할 수 있습니다.
 

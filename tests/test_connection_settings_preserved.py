@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from plugins.devices.lakeshore331.plugin import LakeShore331Plugin
-from plugins.devices.zup36_12.driver import ZUP36_12
+from tests.plugin_support import has_plugin
 
 
 class ConnectionSettingsPreservedTests(unittest.TestCase):
@@ -17,11 +17,14 @@ class ConnectionSettingsPreservedTests(unittest.TestCase):
         device.set_ramp.assert_not_called()
         device.set_control_mode.assert_not_called()
 
+    @unittest.skipUnless(has_plugin("devices/zup36_12"), "ZUP 36-12 not installed")
     @patch("plugins.devices.zup36_12.driver.time.sleep")
     @patch("plugins.devices.zup36_12.driver.serial.Serial")
     def test_zup_connect_only_identifies_and_preserves_operating_state(
         self, serial_class, _sleep,
     ):
+        from plugins.devices.zup36_12.driver import ZUP36_12
+
         serial_port = MagicMock()
         serial_port.is_open = True
         serial_port.read_until.return_value = b"ZUP36-12\n"

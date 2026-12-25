@@ -148,9 +148,8 @@ class SequenceEngineTests(unittest.TestCase):
         self.assertEqual(result.state, SequenceState.STOPPED)
 
     def test_built_in_device_commands_are_declared_by_plugins(self):
-        from plugins.devices.keithley2400.plugin import plugin as keithley
         from plugins.devices.lakeshore331.plugin import plugin as lakeshore
-        from plugins.devices.zup36_12.plugin import plugin as zup
+        from tests.plugin_support import optional_plugins
 
         expected = {
             "LS331": {"Set Temp", "Heater", "Apply Ramp", "Ramp Off"},
@@ -160,7 +159,7 @@ class SequenceEngineTests(unittest.TestCase):
                 "Output On", "Output Off",
             },
         }
-        for plugin in (lakeshore, keithley, zup):
+        for plugin in [lakeshore] + optional_plugins("devices/keithley2400", "devices/zup36_12"):
             commands = {command.key for command in plugin.sequence_commands}
             self.assertEqual(commands, expected[plugin.device_id])
             self.assertTrue(all(command.executor for command in plugin.sequence_commands))

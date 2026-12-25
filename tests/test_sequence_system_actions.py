@@ -76,19 +76,19 @@ class SequenceSystemActionTests(unittest.TestCase):
         }])
 
     def test_wait_sources_are_declared_by_device_columns(self):
-        from plugins.devices.ctvideo_3m.plugin import plugin as ctvideo
-        from plugins.devices.zup36_12.plugin import plugin as zup
+        from plugins.devices.lakeshore331.plugin import plugin as lakeshore
+        from tests.plugin_support import optional_plugins
 
-        self.panel.set_device_plugins({
-            zup.device_id: zup,
-            ctvideo.device_id: ctvideo,
-        })
+        plugins = [lakeshore] + optional_plugins("devices/ctvideo_3m", "devices/zup36_12")
+        self.panel.set_device_plugins({p.device_id: p for p in plugins})
         sources = self.panel.wait_sources()
-        self.assertIn(
-            ("CTvideo Temperature", "CTVIDEO3M", "actual_temp_C", "degC"),
-            sources,
-        )
-        self.assertIn(("ZUP Power", "ZUP", "power_W", "W"), sources)
+        expected = {
+            "LS331": ("LS331 Temperature A", "LS331", "A_temp_K", "K"),
+            "CTVIDEO3M": ("CTvideo Temperature", "CTVIDEO3M", "actual_temp_C", "degC"),
+            "ZUP": ("ZUP Power", "ZUP", "power_W", "W"),
+        }
+        for plugin in plugins:
+            self.assertIn(expected[plugin.device_id], sources)
 
     def test_wait_time_is_interruptible(self):
         self.panel.engine.load([{

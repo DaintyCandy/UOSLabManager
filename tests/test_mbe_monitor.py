@@ -8,6 +8,10 @@ from PyQt6.QtWidgets import QApplication, QScrollArea
 
 from gui.panel_camera import CameraWorkspace
 
+from tests.plugin_support import require_plugin
+
+require_plugin("experiments/MBE1")
+
 from plugins.experiments.MBE1.panel import ExperimentPanel, ScreenRecorderThread
 
 
